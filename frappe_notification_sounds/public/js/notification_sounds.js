@@ -3,7 +3,7 @@
 //
 // Core Frappe only updates the bell badge on the "notification" realtime
 // event; this adds a second listener (socket.io supports multiple listeners)
-// so the bell behavior stays untouched.
+// so the core bell behavior stays untouched.
 
 (function () {
 	const BUILTIN = {
@@ -19,6 +19,7 @@
 	let settings = frappe.boot.notification_sound_settings;
 	let current_src = null;
 	let audio = null;
+	let registered = false;
 
 	function get_src() {
 		if (!settings || !settings.enabled) return null;
@@ -80,18 +81,42 @@
 		dbg("playing:", src);
 	}
 
-	frappe.realtime.on("notification", play);
+	// NOTE: app_include_js executes before Desk boot calls
+	// frappe.realtime.init(), and frappe.realtime.on() silently drops
+	// callbacks when the socket does not exist yet — so wrap init itself.
+	function register_listeners() {
+		if (registered) return;
+		registered = true;
 
-	// settings changed in another tab: reload them live
-	frappe.realtime.on("notification_sound_settings_updated", () => {
-		frappe.call(GET_SETTINGS_METHOD).then((r) => {
-			settings = r.message;
-			current_src = null; // force re-preload
-			preload();
-			dbg("settings reloaded from server");
+		frappe.realtime.on("notification", play);
+
+		// settings changed in another tab: reload them live
+		frappe.realtime.on("notification_sound_settings_updated", () => {
+			frappe.call(GET_SETTINGS_METHOD).then((r) => {
+				settings = r.message;
+				current_src = null; // force re-preload
+				preload();
+				dbg("settings reloaded from server");
+			});
 		});
-	});
 
-	dbg("listener registered; settings in boot:", settings ? { enabled: settings.enabled, source: settings.sound_source } : "MISSING");
+		dbg("listeners registered");
+	}
+
+	if (frappe.realtime.socket) {
+		register_listeners();
+	} else {
+		const init = frappe.realtime.init.bind(frappe.realtime);
+		frappe.realtime.init = function (...args) {
+			init(...args);
+			register_listeners();
+		};
+		dbg("waiting for realtime init (socket not created yet)");
+	}
+
+	dbg(
+		"loaded; settings in boot:",
+		settings ? { enabled: settings.enabled, source: settings.sound_source } : "MISSING"
+	);
 	preload();
 })();
