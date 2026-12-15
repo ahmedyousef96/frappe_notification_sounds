@@ -8,8 +8,13 @@ requires-python = ">=3.11"
 readme = "README.md"
 dynamic = ["version"]
 dependencies = [
-    # "frappe~=15.0.0" # Installed and managed by bench.
+    # "frappe~=16.0.0" # Installed and managed by bench.
 ]
+
+# Required by Frappe Cloud to determine app/bench compatibility.
+# Frappe v16 only.
+[tool.bench.frappe-dependencies]
+frappe = ">=16.0.0-dev,<17.0.0"
 
 [build-system]
 requires = ["flit_core >=3.4,<4"]
