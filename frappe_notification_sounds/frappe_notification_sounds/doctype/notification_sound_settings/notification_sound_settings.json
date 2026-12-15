@@ -1,0 +1,83 @@
+{
+ "actions": [],
+ "creation": "2026-12-15 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "column_break_volume",
+  "volume",
+  "section_break_source",
+  "sound_source",
+  "builtin_sound",
+  "custom_sound"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "description": "Play a sound in Desk when a new system notification arrives",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enable Notification Sounds"
+  },
+  {
+   "fieldname": "column_break_volume",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0.5",
+   "fieldname": "volume",
+   "fieldtype": "Float",
+   "label": "Volume",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "section_break_source",
+   "fieldtype": "Section Break"
+  },
+  {
+   "default": "Built-in",
+   "fieldname": "sound_source",
+   "fieldtype": "Select",
+   "label": "Sound Source",
+   "options": "Built-in\nCustom"
+  },
+  {
+   "default": "Alert",
+   "depends_on": "eval:doc.sound_source == 'Built-in'",
+   "fieldname": "builtin_sound",
+   "fieldtype": "Select",
+   "label": "Built-in Sound",
+   "options": "Alert\nEmail\nChime"
+  },
+  {
+   "depends_on": "eval:doc.sound_source == 'Custom'",
+   "description": "MP3, OGG or WAV file. Private files are made public automatically.",
+   "fieldname": "custom_sound",
+   "fieldtype": "Attach",
+   "label": "Custom Sound"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-15 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Frappe Notification Sounds",
+ "name": "Notification Sound Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
