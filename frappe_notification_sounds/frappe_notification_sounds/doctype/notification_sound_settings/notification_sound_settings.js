@@ -13,7 +13,42 @@ function ensure_volume_slider_styles() {
 		id: "fns-volume-slider-styles",
 		text: `
 			.volume-slider-control { display: flex; align-items: center; gap: 12px; padding-top: 8px; }
-			.volume-slider-control .volume-range { flex: 1; accent-color: var(--primary); }
+			.volume-slider-control .volume-range {
+				-webkit-appearance: none;
+				appearance: none;
+				flex: 1;
+				height: 4px;
+				border-radius: 4px;
+				outline: none;
+				/* filled portion up to the thumb (--progress), theme-aware track behind it */
+				background: linear-gradient(
+					to right,
+					var(--primary) 0%,
+					var(--primary) var(--progress, 50%),
+					var(--control-bg) var(--progress, 50%),
+					var(--control-bg) 100%
+				);
+			}
+			.volume-slider-control .volume-range::-webkit-slider-thumb {
+				-webkit-appearance: none;
+				appearance: none;
+				width: 14px;
+				height: 14px;
+				border-radius: 50%;
+				background: var(--primary);
+				border: 2px solid var(--card-bg);
+				box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+				cursor: pointer;
+			}
+			.volume-slider-control .volume-range::-moz-range-thumb {
+				width: 14px;
+				height: 14px;
+				border-radius: 50%;
+				background: var(--primary);
+				border: 2px solid var(--card-bg);
+				box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+				cursor: pointer;
+			}
 			.volume-slider-control .volume-value { min-width: 52px; text-align: center; }
 			.volume-slider-hint { margin: 4px 0 0; font-size: var(--text-xs); color: var(--text-light); }
 		`,
@@ -29,6 +64,7 @@ function render_volume_slider(frm) {
 			<input
 				type="range"
 				class="volume-range"
+				style="--progress: ${value}%;"
 				min="0"
 				max="100"
 				step="5"
@@ -42,8 +78,12 @@ function render_volume_slider(frm) {
 	const $range = $wrapper.find(".volume-range");
 	const $value = $wrapper.find(".volume-value");
 
-	// live % readout while dragging
-	$range.on("input", () => $value.text(`${$range.val()}%`));
+	// live % readout + filled track while dragging
+	$range.on("input", () => {
+		const v = cint($range.val());
+		$value.text(`${v}%`);
+		$range[0].style.setProperty("--progress", `${v}%`);
+	});
 
 	// write back into the hidden Percent field on release; Save persists it
 	$range.on("change", () => frm.set_value("volume", cint($range.val())));
