@@ -34,11 +34,11 @@
    "fieldtype": "Column Break"
   },
   {
-   "default": "0.5",
+   "default": "50",
+   "description": "0 = silent, 100 = full volume",
    "fieldname": "volume",
-   "fieldtype": "Float",
-   "label": "Volume",
-   "non_negative": 1
+   "fieldtype": "Percent",
+   "label": "Volume"
   },
   {
    "fieldname": "section_break_source",

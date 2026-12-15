@@ -30,7 +30,7 @@ Open **Notification Sound Settings** (requires System Manager role):
 | Field | Description |
 |---|---|
 | Enable Notification Sounds | Master switch |
-| Volume | 0.0 – 1.0 |
+| Volume | 0–100 (%) |
 | Sound Source | Built-in or Custom |
 | Built-in Sound | Alert / Email / Chime |
 | Custom Sound | MP3, OGG or WAV; private files are made public automatically |

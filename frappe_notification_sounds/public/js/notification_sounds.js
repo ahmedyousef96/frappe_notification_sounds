@@ -48,8 +48,10 @@
 	}
 
 	function clamp_volume() {
+		// volume is a percent (0–100); default 50% when unset
 		const v = Number(settings && settings.volume);
-		return Number.isFinite(v) ? Math.min(Math.max(v, 0), 1) : 0.5;
+		if (!Number.isFinite(v)) return 0.5;
+		return Math.min(Math.max(v, 0), 100) / 100;
 	}
 
 	function dbg(...args) {

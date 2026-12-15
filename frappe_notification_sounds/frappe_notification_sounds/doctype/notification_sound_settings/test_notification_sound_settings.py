@@ -69,6 +69,18 @@ class TestNotificationSoundSettings(FrappeTestCase):
 		self.assertEqual(doc.custom_sound, "/files/notify.mp3")
 		self.assertEqual(file_stub.is_private, 0)
 
+	def test_validate_rejects_volume_out_of_range(self):
+		doc = frappe.get_single("Notification Sound Settings")
+		doc.volume = 150
+		with self.assertRaises(frappe.ValidationError):
+			doc.validate()
+
+	def test_validate_accepts_volume_bounds(self):
+		doc = frappe.get_single("Notification Sound Settings")
+		for value in (0, 50, 100):
+			doc.volume = value
+			doc.validate()
+
 	def test_public_attached_file_is_untouched(self):
 		doc = frappe.get_single("Notification Sound Settings")
 		doc.sound_source = "Custom"

@@ -4,6 +4,7 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
+from frappe.utils import flt
 
 ALLOWED_EXTENSIONS = ("mp3", "ogg", "wav")
 
@@ -22,10 +23,13 @@ class NotificationSoundSettings(Document):
 		enabled: DF.Check
 		show_toast: DF.Check
 		sound_source: DF.Literal["Built-in", "Custom"]
-		volume: DF.Float
+		volume: DF.Percent
 	# end: auto-generated types
 
 	def validate(self):
+		if self.volume is not None and not (0 <= flt(self.volume) <= 100):
+			frappe.throw(_("Volume must be between 0 and 100."))
+
 		if self.custom_sound:
 			self.validate_sound_file_extension()
 			self.make_file_public_if_private()
