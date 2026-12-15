@@ -1,7 +1,7 @@
 [project]
 name = "frappe_notification_sounds"
 authors = [
-    { name = "Revamp Consulting", email = "ay716881@gmail.com"}
+    { name = "Ahmed Yousef", email = "ay716881@gmail.com"}
 ]
 description = "Notification sounds for the Desk notification bell"
 requires-python = ">=3.11"
