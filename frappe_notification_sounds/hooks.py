@@ -1,6 +1,6 @@
 app_name = "frappe_notification_sounds"
 app_title = "Frappe Notification Sounds"
-app_publisher = "Revamp Consulting"
+app_publisher = "Ahmed Yousef"
 app_description = "Notification sounds for the Desk notification bell"
 app_email = "ay716881@gmail.com"
 app_license = "mit"

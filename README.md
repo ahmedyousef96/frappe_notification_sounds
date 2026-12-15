@@ -39,6 +39,10 @@ Open **Notification Sound Settings** (requires System Manager role):
 
 Frappe v15 and v16 (branch per version: `version-15`, `version-16`).
 
+## Author
+
+**Ahmed Yousef** — +20 102 817 1836 · ay716881@gmail.com
+
 ## License
 
 MIT
