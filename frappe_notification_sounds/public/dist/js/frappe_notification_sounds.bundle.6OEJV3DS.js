@@ -21,14 +21,19 @@
 				height: 4px;
 				border-radius: 4px;
 				outline: none;
-				/* filled portion up to the thumb (--progress), theme-aware track behind it */
+				/* track (unfilled) color: subtle in light theme, white in dark (overridden below) */
+				--fns-track-color: var(--control-bg);
+				/* filled portion up to the thumb (--progress) */
 				background: linear-gradient(
 					to right,
 					var(--primary) 0%,
 					var(--primary) var(--progress, 50%),
-					var(--control-bg) var(--progress, 50%),
-					var(--control-bg) 100%
+					var(--fns-track-color) var(--progress, 50%),
+					var(--fns-track-color) 100%
 				);
+			}
+			[data-theme="dark"] .volume-slider-control .volume-range {
+				--fns-track-color: #ffffff;
 			}
 			.volume-slider-control .volume-range::-webkit-slider-thumb {
 				-webkit-appearance: none;
@@ -84,4 +89,4 @@
     $range.on("change", () => frm.set_value("volume", cint($range.val())));
   }
 })();
-//# sourceMappingURL=frappe_notification_sounds.bundle.MSNIW46W.js.map
+//# sourceMappingURL=frappe_notification_sounds.bundle.6OEJV3DS.js.map
