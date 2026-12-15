@@ -32,20 +32,21 @@ function ensure_volume_slider_styles() {
 			.volume-slider-control .volume-range::-webkit-slider-thumb {
 				-webkit-appearance: none;
 				appearance: none;
-				width: 14px;
-				height: 14px;
+				width: 16px;
+				height: 16px;
 				border-radius: 50%;
 				background: var(--primary);
-				border: 2px solid var(--card-bg);
+				/* white ring keeps the thumb visible on the blue fill (e.g. at 100%) */
+				border: 2px solid #ffffff;
 				box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 				cursor: pointer;
 			}
 			.volume-slider-control .volume-range::-moz-range-thumb {
-				width: 14px;
-				height: 14px;
+				width: 16px;
+				height: 16px;
 				border-radius: 50%;
 				background: var(--primary);
-				border: 2px solid var(--card-bg);
+				border: 2px solid #ffffff;
 				box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 				cursor: pointer;
 			}
