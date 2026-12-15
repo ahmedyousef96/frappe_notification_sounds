@@ -63,7 +63,7 @@ class NotificationSoundSettings(Document):
 			frappe.publish_realtime("notification_sound_settings_updated", user=user)
 
 
-@frappe.whitelist(methods=["GET"])
+@frappe.whitelist(methods=["GET", "POST"])
 def get_settings() -> dict:
 	"""Current notification sound settings (used by the client refresh listener)."""
 	return frappe.get_single("Notification Sound Settings").as_dict()

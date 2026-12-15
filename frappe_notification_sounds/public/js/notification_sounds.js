@@ -34,7 +34,7 @@
 			frappe.show_alert({
 				message:
 					(latest && latest.subject) || __("You have a new notification"),
-				indicator: "blue",
+				indicator: "info",
 			});
 		});
 	}
