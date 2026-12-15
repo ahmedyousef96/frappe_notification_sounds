@@ -1,33 +1,44 @@
-### Frappe Notification Sounds
+# Frappe Notification Sounds
 
-Notification sounds for the Desk notification bell
+Play an audible sound in Desk when a new system notification (Notification Log)
+arrives. Core Frappe only updates the bell badge silently; this app adds the
+sound — for submit/save-triggered Notification alerts, mentions, assignments,
+and anything else that creates a Notification Log.
 
-### Installation
+## Features
 
-You can install this app using the [bench](https://github.com/frappe/bench) CLI:
+- Global on/off switch plus volume control (Site-wide Single DocType).
+- Built-in sounds shipped with the app: **Alert**, **Email**, **Chime**.
+- Custom sound: attach any MP3/OGG/WAV file in the settings.
+- Live settings: changes apply to open tabs without a page refresh (realtime).
+- Respects each user's **Mute Sounds** user setting.
+- Does not alter core bell behavior — it runs alongside it.
 
-```bash
-cd $PATH_TO_YOUR_BENCH
-bench get-app $URL_OF_THIS_REPO --branch develop
-bench install-app frappe_notification_sounds
+## Installation
+
+```sh
+bench get-app https://github.com/ahmedyousef96/frappe_notification_sounds.git version-15
+bench --site yoursite.local install-app frappe_notification_sounds
+bench --site yoursite.local migrate
+bench build --app frappe_notification_sounds
 ```
 
-### Contributing
+## Configuration
 
-This app uses `pre-commit` for code formatting and linting. Please [install pre-commit](https://pre-commit.com/#installation) and enable it for this repository:
+Open **Notification Sound Settings** (requires System Manager role):
 
-```bash
-cd apps/frappe_notification_sounds
-pre-commit install
-```
+| Field | Description |
+|---|---|
+| Enable Notification Sounds | Master switch |
+| Volume | 0.0 – 1.0 |
+| Sound Source | Built-in or Custom |
+| Built-in Sound | Alert / Email / Chime |
+| Custom Sound | MP3, OGG or WAV; private files are made public automatically |
 
-Pre-commit is configured to use the following tools for checking and formatting your code:
+## Compatibility
 
-- ruff
-- eslint
-- prettier
-- pyupgrade
+Frappe v15 and v16 (branch per version: `version-15`, `version-16`).
 
-### License
+## License
 
-mit
+MIT
