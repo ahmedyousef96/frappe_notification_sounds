@@ -20,6 +20,7 @@ class NotificationSoundSettings(Document):
 		builtin_sound: DF.Literal["Alert", "Email", "Chime"]
 		custom_sound: DF.Attach
 		enabled: DF.Check
+		show_toast: DF.Check
 		sound_source: DF.Literal["Built-in", "Custom"]
 		volume: DF.Float
 	# end: auto-generated types

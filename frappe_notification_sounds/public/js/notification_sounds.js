@@ -21,6 +21,24 @@
 	let audio = null;
 	let registered = false;
 
+	const GET_LOGS_METHOD =
+		"frappe.desk.doctype.notification_log.notification_log.get_notification_logs";
+
+	function show_toast() {
+		// show_toast may be unset on sites installed before this field existed — treat as on
+		if (!settings || !settings.enabled || settings.show_toast === 0) return;
+
+		frappe.call(GET_LOGS_METHOD, { limit: 1 }).then((r) => {
+			const logs = r && r.message && r.message.notification_logs;
+			const latest = logs && logs[0];
+			frappe.show_alert({
+				message:
+					(latest && latest.subject) || __("You have a new notification"),
+				indicator: "blue",
+			});
+		});
+	}
+
 	function get_src() {
 		if (!settings || !settings.enabled) return null;
 		if (settings.sound_source === "Custom" && settings.custom_sound) {
@@ -88,7 +106,10 @@
 		if (registered) return;
 		registered = true;
 
-		frappe.realtime.on("notification", play);
+		frappe.realtime.on("notification", () => {
+			play();
+			show_toast();
+		});
 
 		// settings changed in another tab: reload them live
 		frappe.realtime.on("notification_sound_settings_updated", () => {
@@ -116,7 +137,9 @@
 
 	dbg(
 		"loaded; settings in boot:",
-		settings ? { enabled: settings.enabled, source: settings.sound_source } : "MISSING"
+		settings
+			? { enabled: settings.enabled, show_toast: settings.show_toast, source: settings.sound_source }
+			: "MISSING"
 	);
 	preload();
 })();

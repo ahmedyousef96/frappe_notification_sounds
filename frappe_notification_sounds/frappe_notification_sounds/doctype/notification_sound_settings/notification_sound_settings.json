@@ -5,6 +5,7 @@
  "engine": "InnoDB",
  "field_order": [
   "enabled",
+  "show_toast",
   "column_break_volume",
   "volume",
   "section_break_source",
@@ -19,6 +20,14 @@
    "fieldname": "enabled",
    "fieldtype": "Check",
    "label": "Enable Notification Sounds"
+  },
+  {
+   "default": "1",
+   "depends_on": "enabled",
+   "description": "Show a toast (like the save message) with the notification subject",
+   "fieldname": "show_toast",
+   "fieldtype": "Check",
+   "label": "Show Toast on New Notification"
   },
   {
    "fieldname": "column_break_volume",
