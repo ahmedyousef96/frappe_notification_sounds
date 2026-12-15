@@ -33,6 +33,10 @@
 		return Number.isFinite(v) ? Math.min(Math.max(v, 0), 1) : 0.5;
 	}
 
+	function dbg(...args) {
+		console.log("[notification sounds]", ...args);
+	}
+
 	function preload() {
 		const src = get_src();
 		if (!src || src === current_src) return;
@@ -40,14 +44,28 @@
 		audio = new Audio(src);
 		audio.volume = clamp_volume();
 		audio.load(); // avoid delay on the first notification
+		dbg("preloaded:", src, "volume:", audio.volume);
 	}
 
 	function play() {
-		if (!settings || !settings.enabled) return;
-		if (frappe.boot.user && frappe.boot.user.mute_sounds) return;
+		if (!settings) {
+			dbg("skip: no settings in boot (stale page? reload)");
+			return;
+		}
+		if (!settings.enabled) {
+			dbg("skip: disabled in Notification Sound Settings");
+			return;
+		}
+		if (frappe.boot.user && frappe.boot.user.mute_sounds) {
+			dbg("skip: user has Mute Sounds enabled");
+			return;
+		}
 
 		const src = get_src();
-		if (!src) return;
+		if (!src) {
+			dbg("skip: no sound selected (source:", settings.sound_source + ")");
+			return;
+		}
 		if (src !== current_src) preload();
 		if (!audio) return;
 
@@ -56,7 +74,10 @@
 		} catch (e) {
 			// audio not seekable yet
 		}
-		audio.play().catch(() => {}); // ignore autoplay-policy rejections
+		audio.play().catch((err) => {
+			dbg("play() rejected:", err && (err.name + ": " + err.message));
+		});
+		dbg("playing:", src);
 	}
 
 	frappe.realtime.on("notification", play);
@@ -67,8 +88,10 @@
 			settings = r.message;
 			current_src = null; // force re-preload
 			preload();
+			dbg("settings reloaded from server");
 		});
 	});
 
+	dbg("listener registered; settings in boot:", settings ? { enabled: settings.enabled, source: settings.sound_source } : "MISSING");
 	preload();
 })();
